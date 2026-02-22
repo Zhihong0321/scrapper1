@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 15px;
+      width: 320px;
+      background: #fafafa;
+      margin: 0;
+    }
+
+    .title {
+      color: #cf1938;
+      font-weight: bold;
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 6px 0;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    #startBtn {
+      background: #4CAF50;
+      color: white;
+      transition: 0.2s;
+    }
+
+    #startBtn:hover {
+      background: #45a049;
+    }
+
+    #stopBtn {
+      background: #f44336;
+      color: white;
+      display: none;
+    }
+
+    #dashboardBtn {
+      background: #333;
+      color: white;
+    }
+
+    #dashboardBtn:hover {
+      background: #000;
+    }
+
+    .status-card {
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .status-text {
+      font-size: 13px;
+      color: #555;
+      font-weight: bold;
+    }
+
+    .count-text {
+      font-size: 24px;
+      font-weight: bold;
+      color: #cf1938;
+      margin: 5px 0;
+    }
+
+    /* Live Log Console */
+    .log-container {
+      background: #1e1e1e;
+      color: #00ff00;
+      font-family: monospace;
+      font-size: 11px;
+      height: 120px;
+      overflow-y: auto;
+      padding: 8px;
+      border-radius: 6px;
+      margin-top: 15px;
+      border: 1px solid #333;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .log-entry {
+      margin-bottom: 4px;
+      word-wrap: break-word;
+    }
+
+    .log-error {
+      color: #ff5555;
+    }
+
+    .log-success {
+      color: #55ff55;
+    }
+
+    .log-info {
+      color: #aaaaaa;
+    }
+  </style>
+  <script src="db.js"></script>
+</head>
+
+<body>
+  <div class="title">Property Scraper 2.0</div>
+
+  <div class="status-card">
+    <div class="status-text" id="status">Status: Idle</div>
+    <div class="count-text" id="count">0</div>
+    <div style="font-size:12px; color:#888;">Agents in Database</div>
+
+    <div style="font-size:12px; color:#cf1938; border-top: 1px solid #eee; margin-top: 10px; padding-top: 10px;">
+      <b>Discovery Queue:</b> <span id="queueCount">0</span> links ready
+    </div>
+
+    <div style="border-top: 1px solid #eee; margin-top: 10px; padding-top: 10px;">
+      <div style="font-size: 10px; color: #666; font-weight: bold; margin-bottom: 4px;">START FROM PAGE:</div>
+      <input type="number" id="startPageInput" placeholder="1" min="1"
+        style="width: 80px; padding: 6px; border: 1px solid #ddd; border-radius: 4px; text-align: center;">
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 5px;">
+    <button id="startDiscoveryBtn"
+      style="background: #2196F3; color: white; flex: 1; font-size: 12px; padding: 10px;">🔍 Scan Pages</button>
+    <button id="startExtractionBtn"
+      style="background: #FF9800; color: white; flex: 1; font-size: 12px; padding: 10px;">⚡ Convert Queue</button>
+  </div>
+
+  <button id="stopBtn" style="background: #f44336; color: white; margin-top: 5px;">⏹ Stop Everything</button>
+
+  <!-- Live console terminal -->
+  <div class="log-container" id="logConsole">
+    <div class="log-entry log-info">[System] Ready to begin.</div>
+  </div>
+
+  <button id="dashboardBtn" style="margin-top: 15px;">📊 Open Dashboard</button>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+{
+    "manifest_version": 3,
+    "name": "PropertyGuru Multi-Region Scraper",
+    "version": "2.0",
+    "description": "Scrape agents from PropertyGuru (MY, SG), Rumah (ID), DDProperty (TH) with a Dashboard.",
+    "permissions": [
+        "storage",
+        "scripting",
+        "tabs",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "https://*.propertyguru.com.my/*",
+        "https://*.propertyguru.com.sg/*",
+        "https://*.rumah.com/*",
+        "https://*.ddproperty.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Property Scraper"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://*.propertyguru.com.my/*",
+                "https://*.propertyguru.com.sg/*",
+                "https://*.rumah.com/*",
+                "https://*.ddproperty.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
